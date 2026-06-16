@@ -3,10 +3,8 @@
 **Y. X. Gao, Z. W. Fan, Q. S. Yao, Y. D. Ji, H. Geng**
 
 ---
+
 This repository contains the accompanying implementation for the manuscript "Boltzmann-constrained extraction of spin splitting and momentum relaxation in d-wave altermagnets". It provides differentiable Boltzmann-solver implementations for forward transport simulation, single-parameter extraction of the altermagnetic coupling, and joint microscopic parameter inversion in d-wave altermagnets. The physical constraints are formulated from the linearized Boltzmann transport equation, directional contact-boundary conditions, local particle conservation, conductance observations, and current-continuity constraints.
----
-
-
 
 ## Repository Structure
 
@@ -38,7 +36,6 @@ Boltzmann-Constrained-Altermagnet-Transport/
 ```
 
 ---
-
 
 ## Requirements
 
@@ -73,7 +70,8 @@ python forward_bte.py
 ```
 
 The generated CSV files and figures are saved in:
-```
+
+```text
 results_data/
 figures/
 ```
@@ -101,6 +99,7 @@ cd inverse_alpha
 python inverse_alpha.py
 ```
 
+
 **Noise robustness and data-volume sensitivity** are provided as standalone scripts:
 
 ```bash
@@ -112,9 +111,10 @@ python sensitivity.py
 ```
 
 If the corresponding checkpoint is available in `saved_models/`, the scripts load the saved model and regenerate the results and figures. If no compatible checkpoint is found, the scripts perform full training and save the generated outputs in `results_data/` and `figures/`.
+
 ---
 
-### 3. Joint Inversion of alpha and tau0
+### 3. Joint inversion of alpha and tau0
 
 Run the Boltzmann-constrained two-parameter inverse calculation for simultaneously extracting the altermagnetic coupling alpha and the relaxation time tau0.
 
@@ -131,10 +131,10 @@ python joint_inversion.py
 cd inverse_alpha_tau0/noise_1%
 python noise_1_percent.py
 ```
+
 If a compatible checkpoint is available in `saved_models/`, the script loads the saved model and regenerates the figures. If no checkpoint is found, the script performs full training and saves the trained model in `saved_models/`. Generated data and figures are saved in `results_data/` and `figures/`.
 
 ---
-
 
 ## Citation
 
